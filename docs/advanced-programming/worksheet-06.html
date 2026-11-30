@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Advanced Programming in Java – Worksheet 6: Generics and Functional Programming</title>
+<link rel="stylesheet" href="../assets/worksheet.css">
+</head>
+<body>
+<nav class="top"><a href="index.html">&larr; All sessions</a> · <a href="session-06.html">Slides</a> · <a href="javascript:window.print()">Print / PDF</a></nav>
+<main>
+<header><p class="course">Advanced Programming in Java · Session 6</p>
+<h1>Worksheet: Generics and Functional Programming</h1>
+<p class="sub">Practice tasks for type parameters, lambdas, functional interfaces and streams</p>
+<p class="meta">DHBW · Business Information Systems (Application Management) · Semester 2</p>
+<div class="namefield"><span>Name / team:</span><span>Date:</span></div></header>
+<div class="intro"><p>This worksheet lets you practise the concepts of session 6 on your own. All tasks can be done on paper; check your answers afterwards in IntelliJ. The programming exercises of the session (<code>Waitlist</code>, <code>Statistics</code>, <code>DepartureBoard</code>) are in the course project and are not repeated here. The terms follow the session slides, which are based on Bloch (2018), Naftalin and Wadler (2006) and Urma et al. (2019).</p></div><section class="task "><h2><span class="no">1</span>Does it compile?</h2><p><code>Pair&lt;A, B&gt;</code> is the generic class from the session (constructor <code>Pair(A first, B second)</code>). For each line: does it compile? If not, why not?</p><pre><code>List&lt;int&gt; a = new ArrayList&lt;&gt;();                          // (a)
+Pair&lt;String, Integer&gt; p = new Pair&lt;&gt;(&quot;RE 4&quot;, 3);          // (b)
+Pair&lt;String, Integer&gt; q = new Pair&lt;&gt;(3, &quot;RE 4&quot;);          // (c)
+List&lt;Number&gt; n = new ArrayList&lt;Integer&gt;();                // (d)
+List&lt;? extends Number&gt; m = new ArrayList&lt;Integer&gt;();      // (e)
+Object o = (String s) -&gt; s.length();                      // (f)</code></pre><div class="answer" style="--lines:6"></div></section><section class="task "><h2><span class="no">2</span>Write a generic method</h2><p>Write a static generic method <code>last</code> that returns the last element of any list, or a given fallback if the list is empty. Show two calls with different types.</p><div class="answer" style="--lines:8"></div></section><section class="task "><h2><span class="no">3</span>Which functional interface?</h2><p>For each lambda, name a matching interface from <code>java.util.function</code> and the type parameters.</p><ol><li><code>d -&gt; d.getDelay() &gt; 5</code> (d is a <code>Departure</code>)</li><li><code>d -&gt; d.getDestination()</code></li><li><code>() -&gt; new ArrayList&lt;String&gt;()</code></li><li><code>text -&gt; System.out.println(text)</code></li><li><code>(a, b) -&gt; a + b</code> (a and b are <code>Integer</code>)</li></ol><div class="answer" style="--lines:5"></div></section><section class="task "><h2><span class="no">4</span>From loop to stream</h2><p>Rewrite the method with a stream — no loop, no changing variable.</p><pre><code>public List&lt;String&gt; longDistanceDestinations(List&lt;Departure&gt; board) {
+    List&lt;String&gt; result = new ArrayList&lt;&gt;();
+    for (Departure d : board) {
+        if (d.isLongDistance() &amp;&amp; !result.contains(d.getDestination())) {
+            result.add(d.getDestination());
+        }
+    }
+    Collections.sort(result);
+    return result;
+}</code></pre><div class="answer" style="--lines:7"></div></section><section class="task "><h2><span class="no">5</span>Predict the output</h2><pre><code>List&lt;String&gt; t = List.of(&quot;RE 4&quot;, &quot;S 1&quot;, &quot;ICE 75&quot;, &quot;S 2&quot;, &quot;RE 4&quot;, &quot;IC 2023&quot;);
+
+t.stream().filter(s -&gt; s.startsWith(&quot;S&quot;)).map(String::length).toList();       // (a)
+t.stream().distinct().count();                                                  // (b)
+t.stream().map(s -&gt; s.split(&quot; &quot;)[0]).distinct().sorted()
+          .collect(Collectors.joining(&quot;,&quot;));                                    // (c)
+Stream.of(4, 0, 12, 7).filter(d -&gt; d &gt; 3).mapToInt(Integer::intValue).sum();  // (d)
+t.stream().anyMatch(s -&gt; s.contains(&quot;ICE&quot;));                                    // (e)
+t.stream().allMatch(s -&gt; s.length() &gt; 3);                                       // (f)</code></pre><div class="answer" style="--lines:6"></div></section><section class="task optional"><h2><span class="no">6</span>Optional challenge: sort by two criteria<span class="badge optional">Optional</span></h2><p>Sort the departures of the board by destination (A–Z) and, for the same destination, by delay (largest first). Write the <code>Comparator</code> with <code>Comparator.comparing(...)</code> and <code>thenComparing(...)</code>.</p><div class="answer" style="--lines:4"></div></section><section class="task "><h2><span class="no">7</span>Exam-style task</h2><p>At the computer in the exam: <em>&quot;Explain this pipeline to your group step by step, then change it so that it returns the trains (not the count) as a list.&quot;</em></p><pre><code>long n = board.stream()
+        .filter(d -&gt; d.getDelay() &gt; 5)
+        .filter(Departure::isLongDistance)
+        .count();</code></pre><div class="answer" style="--lines:7"></div></section><section class="refs"><h2>References</h2><ul><li>Bloch, J. (2018). <em>Effective Java</em> (3rd ed.). Addison-Wesley.</li><li>Naftalin, M., &amp; Wadler, P. (2006). <em>Java generics and collections</em>. O&#x27;Reilly.</li><li>Urma, R.-G., Fusco, M., &amp; Mycroft, A. (2019). <em>Modern Java in action: Lambdas, streams, functional and reactive programming</em> (2nd ed.). Manning.</li></ul></section>
+</main>
+</body>
+</html>
