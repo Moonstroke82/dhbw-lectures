@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Advanced Programming in Java – Worksheet 3: Visibility, Interfaces and Abstract Classes</title>
+<link rel="stylesheet" href="../assets/worksheet.css">
+</head>
+<body>
+<nav class="top"><a href="index.html">&larr; All sessions</a> · <a href="session-03.html">Slides</a> · <a href="javascript:window.print()">Print / PDF</a></nav>
+<main>
+<header><p class="course">Advanced Programming in Java · Session 3</p>
+<h1>Worksheet: Visibility, Interfaces and Abstract Classes</h1>
+<p class="sub">Practice tasks for access modifiers, encapsulation, interfaces and abstract classes</p>
+<p class="meta">DHBW · Business Information Systems (Application Management) · Semester 2</p>
+<div class="namefield"><span>Name / team:</span><span>Date:</span></div></header>
+<div class="intro"><p>This worksheet lets you practise the concepts of session 3 on your own. All tasks can be done on paper; check your answers afterwards in IntelliJ. The programming exercises of the session (<code>Passenger</code>, <code>SeatReservation</code>, the wagon model) are in the course project and are not repeated here. The terms follow the session slides, which are based on the Java Language Specification (Gosling et al., 2025), Bloch (2018) and the Java Tutorials (Oracle, n.d.).</p></div><section class="task "><h2><span class="no">1</span>Who can see what?</h2><pre><code>package de.dhbw.network;
+
+public class Track {
+    public int number;
+    protected double lengthKm;
+    String section;
+    private boolean blocked;
+}</code></pre><p>Which of the four fields can be accessed directly (<code>track.number</code>, …) from</p><ol><li>a class <code>TrackTest</code> in the package <code>de.dhbw.network</code>,</li><li>a class <code>Dispatcher</code> in the package <code>de.dhbw.operations</code>,</li><li>a class <code>HighSpeedTrack extends Track</code> in the package <code>de.dhbw.highspeed</code> (inside its own methods, through inheritance)?</li></ol><div class="answer" style="--lines:4"></div></section><section class="task "><h2><span class="no">2</span>Encapsulate a class</h2><p>The class below lets anybody put it into an invalid state. Rewrite it so that the delay can never be negative and the train number can never change after construction. Which methods do you keep, which do you drop?</p><pre><code>public class Delay {
+    public String trainNumber;
+    public int minutes;
+}</code></pre><div class="answer" style="--lines:10"></div></section><section class="task "><h2><span class="no">3</span>Does this interface compile?</h2><p>For each declaration: does it compile? If not, why not?</p><pre><code>interface I1 { int LIMIT = 300; void start(); }
+interface I2 { private int speed; }
+interface I3 { I3() {} }
+interface I4 { default String info() { return &quot;ok&quot;; } }
+interface I5 { protected void stop(); }
+interface I6 { static I6 create() { return null; } }</code></pre><div class="answer" style="--lines:6"></div></section><section class="task "><h2><span class="no">4</span>Interface or abstract class?</h2><p>Decide for each situation and give one reason.</p><ol><li>Trains, buses and ferries should all be shown on the passenger information display with an ID and a departure time. They have nothing else in common.</li><li>All wagons have a number, a weight and the same rule for calculating the brake percentage; only the empty weight differs between wagon types.</li><li>Some (but not all) wagons can be heated; heating has an on/off state and a target temperature.</li></ol><div class="answer" style="--lines:6"></div></section><section class="task "><h2><span class="no">5</span>Find the errors</h2><p>The following code does not compile. Find <strong>three</strong> errors and explain each.</p><pre><code>public abstract class RollingStock {
+    public abstract double weightTons() { return 0; }
+}
+
+public class Locomotive extends RollingStock {
+}
+
+public class Depot {
+    RollingStock spare = new RollingStock();
+}</code></pre><div class="answer" style="--lines:5"></div></section><section class="task optional"><h2><span class="no">6</span>Optional challenge: tickets<span class="badge optional">Optional</span></h2><p>A ticket shop sells single tickets, day tickets and season tickets. All tickets have a price and a validity check <code>isValidOn(date)</code>; only single tickets can be cancelled, and season tickets and day tickets can be shown as QR code. Sketch a model with interfaces and (abstract) classes. Justify each decision in one sentence.</p><div class="answer" style="--lines:8"></div></section><section class="task "><h2><span class="no">7</span>Exam-style task</h2><p>In the oral exam, you are shown the wagon model from the course (interface <code>Wagon</code>, abstract class <code>DefaultWagon</code>, classes <code>PassengerWagon</code> and <code>FreightWagon</code>, interface <code>Bookable</code>). The examiner asks:</p><ol><li><em>&quot;Why is </em><em><code>DefaultWagon</code></em><em> abstract — what would happen if it were not?&quot;</em></li><li><em>&quot;Why is </em><em><code>book(...)</code></em><em> not part of the interface </em><em><code>Wagon</code></em><em>?&quot;</em></li><li><em>&quot;Why are the fields in </em><em><code>DefaultWagon</code></em><em> private and not protected?&quot;</em></li></ol><p>Answer each question in two or three sentences, as you would say it.</p><div class="answer" style="--lines:8"></div></section><section class="refs"><h2>References</h2><ul><li>Bloch, J. (2018). <em>Effective Java</em> (3rd ed.). Addison-Wesley.</li><li>Gosling, J., Joy, B., Steele, G., Bracha, G., Buckley, A., Smith, D., &amp; Bierman, G. (2025). <em>The Java language specification: Java SE 25 edition</em>. Oracle. https://docs.oracle.com/javase/specs/jls/se25/html/index.html</li><li>Oracle. (n.d.). <em>Interfaces and inheritance</em>. The Java Tutorials. https://docs.oracle.com/javase/tutorial/java/IandI/index.html</li></ul></section>
+</main>
+</body>
+</html>
