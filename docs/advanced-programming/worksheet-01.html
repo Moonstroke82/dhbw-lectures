@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Advanced Programming in Java – Worksheet 1: Java Basics and Primitive Data Types</title>
+<link rel="stylesheet" href="../assets/worksheet.css">
+</head>
+<body>
+<nav class="top"><a href="index.html">&larr; All sessions</a> · <a href="session-01.html">Slides</a> · <a href="javascript:window.print()">Print / PDF</a></nav>
+<main>
+<header><p class="course">Advanced Programming in Java · Session 1</p>
+<h1>Worksheet: Java Basics and Primitive Data Types</h1>
+<p class="sub">Practice tasks for class structure, naming, primitive types and casting</p>
+<p class="meta">DHBW · Business Information Systems (Application Management) · Semester 2</p>
+<div class="namefield"><span>Name / team:</span><span>Date:</span></div></header>
+<div class="intro"><p>This worksheet lets you practise the concepts of session 1 on your own. Tasks 1–5 and the exam-style task can be done on paper; check your answers afterwards in IntelliJ (for example in a new test method in your own copy of <code>BasicsDemoTest</code>). The programming exercises of the session (<code>JourneyInfo</code>, <code>Conversions</code>) are in the course project and are not repeated here. The terms follow the session slides, which are based on the Java Language Specification (Gosling et al., 2025) and the Java Tutorials (Oracle, n.d.).</p></div><section class="task "><h2><span class="no">1</span>Rule or convention?</h2><p>Which of these names are <strong>not allowed</strong> by the compiler (rule), and which are allowed but <strong>break a naming convention</strong>? Give the better name.</p><table><thead><tr><th style="text-align:left">Name</th><th style="text-align:left">Used as</th></tr></thead><tbody><tr><td style="text-align:left"><code>regionalTrain</code></td><td style="text-align:left">class name</td></tr><tr><td style="text-align:left"><code>2ndPlatform</code></td><td style="text-align:left">variable</td></tr><tr><td style="text-align:left"><code>MAX_WAGONS</code></td><td style="text-align:left">constant</td></tr><tr><td style="text-align:left"><code>Departure_Time</code></td><td style="text-align:left">variable</td></tr><tr><td style="text-align:left"><code>class</code></td><td style="text-align:left">variable</td></tr><tr><td style="text-align:left"><code>getTrainNumber</code></td><td style="text-align:left">method</td></tr></tbody></table><div class="answer" style="--lines:6"></div></section><section class="task "><h2><span class="no">2</span>Find the compiler errors</h2><p>The following class does not compile. Find <strong>four</strong> errors and correct them.</p><pre><code>package de.dhbw.basics.demo
+
+public class Platform {
+
+    public int number;
+
+    public String describe() {
+        String text = &quot;Platform &quot; + Number;
+        return text
+    }
+
+    public boolean isHigh() {
+        return number &gt; 10;
+    }</code></pre><div class="answer" style="--lines:5"></div><details class="hint"><summary>Hint</summary><p>Look at the ends of lines, at upper and lower case, and count the braces.</p></details></section><section class="task "><h2><span class="no">3</span>Choose the data type</h2><p>Choose the <strong>smallest suitable</strong> primitive type for each value and write the declaration with a literal.</p><ol><li>Number of wagons of a train (at most 40)</li><li>Number of passengers per year on a busy line (about 120 million)</li><li>Time stamp in milliseconds since 1 January 1970</li><li>Ticket price in euros, e.g. 19.99</li><li>Whether a train is cancelled</li><li>The track section letter, e.g. A or B</li></ol><div class="answer" style="--lines:6"></div></section><section class="task "><h2><span class="no">4</span>Widening or narrowing?</h2><p>For each assignment: widening or narrowing? Does it compile as written? If yes, what is the value of the variable on the left?</p><pre><code>int i = 300;
+long l = i;           // (a)
+byte b = i;           // (b)
+byte c = (byte) i;    // (c)
+double d = i;         // (d)
+int e = (int) 7.9;    // (e)
+char f = &#x27;C&#x27;;
+int g = f;            // (g)</code></pre><div class="answer" style="--lines:7"></div></section><section class="task "><h2><span class="no">5</span>Predict the output</h2><p>What does this code print? Explain each line in one sentence.</p><pre><code>int seatsPerWagon = 80;
+int wagons = 12;
+System.out.println(seatsPerWagon * wagons / 100);
+System.out.println(seatsPerWagon * wagons / 100.0);
+System.out.println(1_000_000 * 3_000);
+System.out.println(1_000_000L * 3_000);
+System.out.println(&quot;Platform &quot; + 1 + 2);
+System.out.println(1 + 2 + &quot; is the platform&quot;);</code></pre><div class="answer" style="--lines:6"></div></section><section class="task optional"><h2><span class="no">6</span>Optional challenge: the departure board<span class="badge optional">Optional</span></h2><p>A departure board stores the delay of a train in a <code>byte</code> (in minutes). In winter, a train is 140 minutes late.</p><ol><li>What does the board show if the code is <code>byte delay = (byte) 140;</code>?</li><li>Which type would you choose instead, and why?</li><li>Where else in a railway system could an overflow happen unnoticed? Name two examples.</li></ol><div class="answer" style="--lines:5"></div></section><section class="task "><h2><span class="no">7</span>Exam-style task</h2><p>In the oral exam you are shown this code and asked: <em>&quot;What is wrong here, and how do you fix it? Explain to your group.&quot;</em></p><pre><code>public long journeyMillis(int hours) {
+    return hours * 60 * 60 * 1000;
+}</code></pre><p>The method returns a negative number for <code>journeyMillis(600)</code>. Explain why — using the terms <em>int arithmetic</em>, <em>overflow</em> and <em>widening</em> — and give the corrected code.</p><div class="answer" style="--lines:6"></div></section><section class="refs"><h2>References</h2><ul><li>Gosling, J., Joy, B., Steele, G., Bracha, G., Buckley, A., Smith, D., &amp; Bierman, G. (2025). <em>The Java language specification: Java SE 25 edition</em>. Oracle. https://docs.oracle.com/javase/specs/jls/se25/html/index.html</li><li>Oracle. (n.d.). <em>Primitive data types</em>. The Java Tutorials. https://docs.oracle.com/javase/tutorial/java/nutsandbolts/datatypes.html</li></ul></section>
+</main>
+</body>
+</html>
