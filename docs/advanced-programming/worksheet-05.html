@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Advanced Programming in Java – Worksheet 5: Overloading and Overriding, Associations, Enums</title>
+<link rel="stylesheet" href="../assets/worksheet.css">
+</head>
+<body>
+<nav class="top"><a href="index.html">&larr; All sessions</a> · <a href="session-05.html">Slides</a> · <a href="javascript:window.print()">Print / PDF</a></nav>
+<main>
+<header><p class="course">Advanced Programming in Java · Session 5</p>
+<h1>Worksheet: Overloading and Overriding, Associations, Enums</h1>
+<p class="sub">Practice tasks for method selection, relationships between classes and enums</p>
+<p class="meta">DHBW · Business Information Systems (Application Management) · Semester 2</p>
+<div class="namefield"><span>Name / team:</span><span>Date:</span></div></header>
+<div class="intro"><p>This worksheet lets you practise the concepts of session 5 on your own. All tasks can be done on paper; check your answers afterwards in IntelliJ. The programming exercises of the session (<code>FareCalculator</code>, <code>CancellationAnnouncement</code>, <code>Depot</code>, <code>TrainState</code>, <code>SeatClass</code>) are in the course project and are not repeated here. The terms follow the session slides, which are based on the Java Language Specification (Gosling et al., 2025), Larman (2004) and Bloch (2018).</p></div><section class="task "><h2><span class="no">1</span>Which method runs?</h2><pre><code>class Printer {
+    String print(int x)    { return &quot;int&quot;; }
+    String print(long x)   { return &quot;long&quot;; }
+    String print(double x) { return &quot;double&quot;; }
+    String print(Object o) { return &quot;Object&quot;; }
+}
+Printer p = new Printer();
+byte b = 1;</code></pre><p>What do these calls return? Give the rule that decides. (a) <code>p.print(5)</code> (b) <code>p.print(5L)</code> (c) <code>p.print(b)</code> (d) <code>p.print(5.0f)</code> (e) <code>p.print(&quot;5&quot;)</code> (f) <code>p.print(&#x27;A&#x27;)</code></p><div class="answer" style="--lines:5"></div></section><section class="task "><h2><span class="no">2</span>Overload or override?</h2><pre><code>class Vehicle {
+    String sound() { return &quot;...&quot;; }
+    String info()  { return &quot;Vehicle &quot; + sound(); }
+}
+class Train extends Vehicle {
+    @Override String sound() { return &quot;tuut&quot;; }
+    String info(String extra) { return &quot;Train &quot; + extra; }
+}
+Vehicle v = new Train();</code></pre><ol><li>Which method in <code>Train</code> overrides, which overloads?</li><li>What do <code>v.info()</code>, <code>v.sound()</code> and <code>((Train) v).info(&quot;x&quot;)</code> return? Why does <code>v.info(&quot;x&quot;)</code> not compile?</li></ol><div class="answer" style="--lines:6"></div></section><section class="task "><h2><span class="no">3</span>Classify the relationships</h2><p>For each pair: inheritance or association? If association: cardinality, and aggregation or composition (or neither)? Give a one-line reason.</p><ol><li><code>Timetable</code> – <code>Journey</code></li><li><code>Ticket</code> – <code>TicketPrice</code> (a price object created for each ticket)</li><li><code>Passenger</code> – <code>Journey</code></li><li><code>RegionalTrain</code> – <code>Train</code></li><li><code>Station</code> – <code>Platform</code></li></ol><div class="answer" style="--lines:6"></div></section><section class="task "><h2><span class="no">4</span>Find the bug</h2><p>The test below fails. Find the cause in <code>Line</code> and fix it.</p><pre><code>public class Line {                       // e.g. &quot;S 1&quot;
+    private final List&lt;Stop&gt; stops = new ArrayList&lt;&gt;();
+    public void add(Stop stop) { stops.add(stop); }
+    public List&lt;Stop&gt; getStops() { return stops; }
+}
+public class Stop {
+    private Line line;
+    public Line getLine() { return line; }
+    public void setLine(Line line) { this.line = line; }
+}
+
+// test
+Line s1 = new Line();
+Stop weinheim = new Stop();
+s1.add(weinheim);
+assertSame(s1, weinheim.getLine());       // fails: was null</code></pre><div class="answer" style="--lines:6"></div></section><section class="task "><h2><span class="no">5</span>Write an enum</h2><p>Write an enum <code>Platform</code> with the constants <code>PLATFORM_1</code> to <code>PLATFORM_3</code>. Each has a length in metres (210, 400, 400) and a flag whether it is barrier-free (true, true, false). Add a method <code>fits(int trainLengthMetres)</code>. What does <code>Platform.valueOf(&quot;PLATFORM_4&quot;)</code> do?</p><div class="answer" style="--lines:10"></div></section><section class="task optional"><h2><span class="no">6</span>Optional challenge: coupling<span class="badge optional">Optional</span></h2><p>Look at this line in a class <code>PassengerInformation</code>: <code>String p = journey.getTrain().getConsist().getWagons().get(0).getPlatformSection();</code> What does it tell you about the coupling of <code>PassengerInformation</code>? How could you reduce it?</p><div class="answer" style="--lines:5"></div></section><section class="task "><h2><span class="no">7</span>Exam-style task</h2><p>In the oral exam: <em>&quot;Explain the difference between overloading and overriding to your group, with one example each from the railway case. Which of the two is decided by the compiler?&quot;</em></p><p>Write down what you would say (5–6 sentences).</p><div class="answer" style="--lines:7"></div></section><section class="refs"><h2>References</h2><ul><li>Bloch, J. (2018). <em>Effective Java</em> (3rd ed.). Addison-Wesley.</li><li>Gosling, J., Joy, B., Steele, G., Bracha, G., Buckley, A., Smith, D., &amp; Bierman, G. (2025). <em>The Java language specification: Java SE 25 edition</em>. Oracle. https://docs.oracle.com/javase/specs/jls/se25/html/index.html</li><li>Larman, C. (2004). <em>Applying UML and patterns: An introduction to object-oriented analysis and design and iterative development</em> (3rd ed.). Prentice Hall.</li></ul></section>
+</main>
+</body>
+</html>
