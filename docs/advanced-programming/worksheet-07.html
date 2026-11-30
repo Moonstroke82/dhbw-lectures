@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Advanced Programming in Java – Worksheet 7: Exceptions and Static Elements</title>
+<link rel="stylesheet" href="../assets/worksheet.css">
+</head>
+<body>
+<nav class="top"><a href="index.html">&larr; All sessions</a> · <a href="session-07.html">Slides</a> · <a href="javascript:window.print()">Print / PDF</a></nav>
+<main>
+<header><p class="course">Advanced Programming in Java · Session 7</p>
+<h1>Worksheet: Exceptions and Static Elements</h1>
+<p class="sub">Practice tasks for exception handling, own exceptions, static members and modelling</p>
+<p class="meta">DHBW · Business Information Systems (Application Management) · Semester 2</p>
+<div class="namefield"><span>Name / team:</span><span>Date:</span></div></header>
+<div class="intro"><p>This worksheet lets you practise the concepts of session 7 on your own. All tasks can be done on paper; check your answers afterwards in IntelliJ. The programming exercises of the session (<code>TicketMachine</code>, <code>PlatformParser</code>, <code>TicketIds</code>, <code>Ticket</code>) are in the course project and are not repeated here. The terms follow the session slides, which are based on Bloch (2018), the Java Language Specification (Gosling et al., 2025) and the Java Tutorials (Oracle, n.d.).</p></div><section class="task "><h2><span class="no">1</span>Checked or unchecked?</h2><p>For each situation, would you use a checked or an unchecked exception? Give a reason and, if one fits, a class from the library.</p><ol><li>The timetable file does not exist.</li><li>A method receives <code>null</code> as the train number although that is never allowed.</li><li>A passenger wants to reserve a seat that is already reserved.</li><li><code>positionOf</code> is called with a position of −3.</li><li>The connection to the central reservation server times out.</li></ol><div class="answer" style="--lines:5"></div></section><section class="task "><h2><span class="no">2</span>Follow the flow</h2><p>What does <code>step(1) + &quot; &quot; + step(0)</code> return? And what does <code>f()</code> print and return?</p><pre><code>static String step(int x) {
+    StringBuilder s = new StringBuilder();
+    try {
+        s.append(&quot;A&quot;);
+        if (x == 0) throw new IllegalStateException(&quot;zero&quot;);
+        s.append(&quot;B&quot;);
+    } catch (IllegalStateException e) {
+        s.append(&quot;C&quot;);
+    } finally {
+        s.append(&quot;D&quot;);
+    }
+    s.append(&quot;E&quot;);
+    return s.toString();
+}
+
+static int f() {
+    try { return 1; } finally { System.out.println(&quot;finally runs&quot;); }
+}</code></pre><div class="answer" style="--lines:5"></div></section><section class="task "><h2><span class="no">3</span>Find the compiler errors</h2><p>Why does each of these classes not compile? Fix each one.</p><pre><code>class E1 { void m() { try { new FileReader(&quot;x&quot;); } catch (Exception e) { } catch (IOException e) { } } }
+class E2 { void m() { new FileReader(&quot;x&quot;); } }
+class E3 { int count; static int total() { return count; } }</code></pre><div class="answer" style="--lines:6"></div></section><section class="task "><h2><span class="no">4</span>Static or instance?</h2><pre><code>class Counter {
+    static int total;
+    int mine;
+    Counter() { total++; mine++; }
+}
+Counter c1 = new Counter();
+Counter c2 = new Counter();
+Counter c3 = new Counter();</code></pre><ol><li>What are the values of <code>Counter.total</code>, <code>c3.mine</code> and <code>c1.total</code>?</li><li>For each field, decide static or instance: the maximum speed allowed on the network; the number of a train; the number of trains created so far; the conversion factor km/h → m/s; the current delay of a train.</li></ol><div class="answer" style="--lines:5"></div></section><section class="task "><h2><span class="no">5</span>Write an own exception</h2><p>Write a checked exception <code>SeatAlreadyReservedException</code> that stores the seat number and produces the message <code>&quot;Seat 63 is already reserved&quot;</code>. Then write the signature of a method <code>reserve</code> in a class <code>Wagon</code> that can throw it, and a call that catches it and prints the message.</p><div class="answer" style="--lines:10"></div></section><section class="task optional"><h2><span class="no">6</span>Optional challenge: try-with-resources<span class="badge optional">Optional</span></h2><p>Rewrite the method with try-with-resources. Which problem does the original have if <code>readLine()</code> throws an exception?</p><pre><code>List&lt;String&gt; read(Reader source) throws IOException {
+    BufferedReader reader = new BufferedReader(source);
+    List&lt;String&gt; lines = new ArrayList&lt;&gt;();
+    String line;
+    while ((line = reader.readLine()) != null) {
+        lines.add(line);
+    }
+    reader.close();
+    return lines;
+}</code></pre><div class="answer" style="--lines:8"></div></section><section class="task "><h2><span class="no">7</span>Exam-style task</h2><p>Code review in the oral exam: <em>&quot;What is wrong with this method? Name three problems and show a better version.&quot;</em></p><pre><code>public int loadDelay(String trainNumber) {
+    try {
+        String line = server.request(&quot;delay/&quot; + trainNumber);
+        return Integer.parseInt(line);
+    } catch (Exception e) {
+        e.printStackTrace();
+    }
+    return 0;
+}</code></pre><div class="answer" style="--lines:8"></div></section><section class="refs"><h2>References</h2><ul><li>Bloch, J. (2018). <em>Effective Java</em> (3rd ed.). Addison-Wesley.</li><li>Gosling, J., Joy, B., Steele, G., Bracha, G., Buckley, A., Smith, D., &amp; Bierman, G. (2025). <em>The Java language specification: Java SE 25 edition</em>. Oracle. https://docs.oracle.com/javase/specs/jls/se25/html/index.html</li><li>Oracle. (n.d.). <em>Exceptions</em>. The Java Tutorials. https://docs.oracle.com/javase/tutorial/essential/exceptions/index.html</li></ul></section>
+</main>
+</body>
+</html>
