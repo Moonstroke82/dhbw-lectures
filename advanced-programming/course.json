@@ -1,0 +1,21 @@
+{
+  "title": "Advanced Programming in Java",
+  "short": "Advanced Programming",
+  "program": "Business Information Systems (Application Management)",
+  "semester": 2,
+  "hours": 27,
+  "assessment": "Group exam (oral + at the computer)",
+  "first_run": 2027,
+  "icon": "code",
+  "tagline": "Advanced object-oriented programming in Java, from class hierarchies to generics and streams, using the IT of a railway operator.",
+  "chips": ["Semester 2", "27 hours", "9 sessions", "Joint group exam"],
+  "credit": "Based on course material by Thorsten Eckstein, used and adapted with his permission.",
+  "outcomes": [
+    "Model a business domain as classes, interfaces and associations",
+    "Apply inheritance, abstraction and polymorphism in Java",
+    "Use the Java class library: collections, generics, enums and records",
+    "Write functional-style code with lambdas and streams",
+    "Handle errors with exceptions and write tests with JUnit",
+    "Explain and justify your own code and models to others"
+  ]
+}

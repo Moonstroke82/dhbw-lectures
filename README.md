@@ -2,12 +2,13 @@
 
 **Lecture website: https://moonstroke82.github.io/dhbw-lectures/**
 
-Lecture material for DHBW bachelor programmes: Digital Business Management (Business IT) and Data Science and Artificial Intelligence (DSKI). All material is in English.
+Lecture material for DHBW bachelor programmes: Digital Business Management (Business IT), Business Information Systems – Application Management (WWI…AMA) and Data Science and Artificial Intelligence (DSKI). All material is in English.
 
 | Folder | Programme | Module | Semester | Hours | Assessment | First run |
 |---|---|---|---|---|---|---|
 | [data-management](data-management/MODULE.md) | Business IT | Data Management | 2 | 60 h | Exam + design project (weighting open) | 2027 |
 | [it-management-eam](it-management-eam/MODULE.md) | Business IT | IT Management and Enterprise Architecture Management | 4 | 55 h | Written exam | 2028 |
+| [advanced-programming](advanced-programming/MODULE.md) | WWI…AMA | Advanced Programming, Algorithms and Data Structures (W4WI_104), Java part | 2 | 27 h (Java part, for now) | Joint group exam (oral + at the computer) | 2027 |
 | [data-analytics](data-analytics/MODULE.md) | DSKI | Data Analytics | 5 | 50 h | Portfolio | open |
 | [data-engineering-analytics-project](data-engineering-analytics-project/MODULE.md) | DSKI | Project Data Engineering and Analytics | 6 | 50 h | Project | open |
 
@@ -26,5 +27,7 @@ Build: `python tools/build.py` (all sessions) or `python tools/build.py data-man
 - `SESSION_PLAN.md`: approved session plan and teaching principles
 - `STATUS.md`: session tracker, feedback from lecturer and students, decisions and changes (kept private, not in the public repo)
 - `slides/`: slide sources, one Markdown file per session
+
+The Java course is based on course material by Thorsten Eckstein, used and adapted with his permission.
 
 Partner company names (DSKI project) are never stored in this repository; they appear only in the offline PPTX and in the private STATUS.md.

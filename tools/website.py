@@ -32,6 +32,7 @@ ICONS = {
              '<path d="M7 15l4-5 3 3 5-7"/><circle cx="19" cy="6" r="1.2"/></svg>',
     "project": '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="8" cy="8" r="3"/>'
                '<circle cx="17" cy="9" r="2.5"/><path d="M2.5 20c0-3.3 2.5-5.5 5.5-5.5s5.5 2.2 5.5 5.5M14 15.2c.9-.5 1.9-.7 3-.7 2.6 0 4.5 1.9 4.5 4.8"/></svg>',
+    "code": '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5M13.5 4l-3 16"/></svg>',
     "book": '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 5a2 2 0 012-2h13v16H6a2 2 0 00-2 2z"/>'
             '<path d="M4 21V5M8 7h7"/></svg>',
 }
@@ -142,6 +143,7 @@ def course_page(slug, c, courses, available, worksheets, portfolio=False):
     chips = "".join(f'<span class="chip">{esc(t)}</span>' for t in c.get("chips") or (
         f"Semester {c['semester']}", f"{c['hours']} hours", f"{n_sessions(c)} sessions", c["assessment"]))
     outcomes = "".join(f'<li><span class="ck">{ICONS["check"]}</span>{esc(o)}</li>' for o in c["outcomes"])
+    credit = f'<p class="credit">{esc(c["credit"])}</p>' if c.get("credit") else ""
     parts = ""
     for code, title, sessions in c["plan"]:
         items = ""
@@ -167,7 +169,7 @@ def course_page(slug, c, courses, available, worksheets, portfolio=False):
     return (head(c["title"], 1) + nav(courses, 1, slug) +
             f"""<section class="hero small"><div class="wrap"><span class="hero-icon">{ICONS[c['icon']]}</span>
 <p class="eyebrow">DHBW · {esc(c['program'])}</p><h1>{esc(c['title'])}</h1>
-<p class="lead">{esc(c['tagline'])}</p><div class="chips">{chips}</div></div></section>
+<p class="lead">{esc(c['tagline'])}</p><div class="chips">{chips}</div>{credit}</div></section>
 <main class="wrap"><section class="outcomes"><h2>What you will learn</h2><ul>{outcomes}</ul></section>
 {portfolio_section(portfolio)}<section class="roadmap"><h2>{esc(c.get('roadmap_title', 'Session roadmap'))}</h2>{parts}</section></main>""" + HOWTO + footer())
 
@@ -236,6 +238,7 @@ h2 {{ color:var(--primary); font-size:30px; margin:0 0 24px; }}
 .tip p {{ margin:0; color:var(--muted); }}
 kbd {{ background:var(--light); border:1px solid var(--border); border-bottom-width:2px; border-radius:4px; padding:0 6px; font-size:13px; }}
 code {{ background:var(--light); padding:1px 5px; border-radius:4px; }}
+.credit {{ margin:14px 0 0; font-size:14px; opacity:.85; }}
 .outcomes ul {{ list-style:none; padding:0; margin:0 0 56px; display:grid; grid-template-columns:repeat(auto-fit, minmax(300px, 1fr)); gap:14px 32px; }}
 .outcomes li {{ display:flex; gap:12px; align-items:flex-start; }}
 .ck {{ flex:none; width:24px; height:24px; border-radius:50%; background:#fce6e8; color:var(--accent); display:inline-flex; padding:4px; }}

@@ -51,6 +51,7 @@ h2 { color:var(--primary); font-size:30px; margin:0 0 24px; }
 .tip p { margin:0; color:var(--muted); }
 kbd { background:var(--light); border:1px solid var(--border); border-bottom-width:2px; border-radius:4px; padding:0 6px; font-size:13px; }
 code { background:var(--light); padding:1px 5px; border-radius:4px; }
+.credit { margin:14px 0 0; font-size:14px; opacity:.85; }
 .outcomes ul { list-style:none; padding:0; margin:0 0 56px; display:grid; grid-template-columns:repeat(auto-fit, minmax(300px, 1fr)); gap:14px 32px; }
 .outcomes li { display:flex; gap:12px; align-items:flex-start; }
 .ck { flex:none; width:24px; height:24px; border-radius:50%; background:#fce6e8; color:var(--accent); display:inline-flex; padding:4px; }
