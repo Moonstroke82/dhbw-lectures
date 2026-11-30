@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Advanced Programming in Java – Worksheet 2: Classes, Objects and Inheritance</title>
+<link rel="stylesheet" href="../assets/worksheet.css">
+</head>
+<body>
+<nav class="top"><a href="index.html">&larr; All sessions</a> · <a href="session-02.html">Slides</a> · <a href="javascript:window.print()">Print / PDF</a></nav>
+<main>
+<header><p class="course">Advanced Programming in Java · Session 2</p>
+<h1>Worksheet: Classes, Objects and Inheritance</h1>
+<p class="sub">Practice tasks for unit tests, constructors, inheritance and casting objects</p>
+<p class="meta">DHBW · Business Information Systems (Application Management) · Semester 2</p>
+<div class="namefield"><span>Name / team:</span><span>Date:</span></div></header>
+<div class="intro"><p>This worksheet lets you practise the concepts of session 2 on your own. All tasks can be done on paper; check your answers afterwards in IntelliJ. The programming exercises of the session (<code>DelayClassifier</code>, <code>Wagon</code>, <code>SleeperWagon</code>, <code>TrainInspector</code>) are in the course project and are not repeated here. The terms follow the session slides, which are based on Beck (2003), the Java Language Specification (Gosling et al., 2025) and the Java Tutorials (Oracle, n.d.).</p></div><section class="task "><h2><span class="no">1</span>Read a class aloud</h2><pre><code>public class Station {
+    private String name;
+    private int platforms;
+
+    public Station(String name, int platforms) {
+        this.name = name;
+        this.platforms = platforms;
+    }
+
+    public Station(String name) {
+        this(name, 2);
+    }
+
+    public boolean isHub() {
+        return platforms &gt;= 10;
+    }
+}</code></pre><ol><li>Name the fields, the constructors and the methods.</li><li>Describe the class in two sentences in the form &quot;Every station has … Every station can …&quot;.</li><li>Which value does <code>new Station(&quot;Weinheim&quot;).isHub()</code> return, and why?</li><li>Does <code>new Station()</code> compile? Explain.</li></ol><div class="answer" style="--lines:7"></div></section><section class="task "><h2><span class="no">2</span>Plan test cases</h2><p>A method <code>int ticketPrice(int age)</code> returns the price of a regional ticket in euros: children under 6 travel free, children from 6 to 14 pay 5 euros, everybody else pays 10 euros.</p><ol><li>Write down a list of test cases (input and expected result) that covers every rule <strong>and every boundary</strong>.</li><li>Write one of them as a complete JUnit test method in given – when – then form.</li></ol><div class="answer" style="--lines:8"></div><details class="hint"><summary>Hint</summary><p>Boundaries are where mistakes happen: test the last value of one rule and the first value of the next.</p></details></section><section class="task "><h2><span class="no">3</span>Constructor chain</h2><p>What does <code>new Ice();</code> print? Write down the lines in order and explain the order.</p><pre><code>class Vehicle {
+    Vehicle()            { System.out.println(&quot;Vehicle()&quot;); }
+    Vehicle(String id)   { this(); System.out.println(&quot;Vehicle(&quot; + id + &quot;)&quot;); }
+}
+class Train extends Vehicle {
+    Train(String id)     { super(id); System.out.println(&quot;Train(&quot; + id + &quot;)&quot;); }
+    Train()              { this(&quot;unknown&quot;); System.out.println(&quot;Train()&quot;); }
+}
+class Ice extends Train {
+    Ice()                { System.out.println(&quot;Ice()&quot;); }
+}</code></pre><div class="answer" style="--lines:6"></div></section><section class="task "><h2><span class="no">4</span>Compile, run or crash?</h2><p><code>DiningCar</code> and <code>SleeperWagon</code> both extend <code>Wagon</code>. For each line: does it compile? If yes, does it run, or does it throw a <code>ClassCastException</code>?</p><pre><code>Wagon w1 = new DiningCar();                 // (a)
+DiningCar d1 = w1;                          // (b)
+Object o = w1;                              // (c)
+Wagon w2 = (Wagon) o;                       // (d)
+SleeperWagon s = (SleeperWagon) w1;         // (e)
+DiningCar d2 = (DiningCar) w2;              // (f)
+String text = (String) w1;                  // (g)</code></pre><div class="answer" style="--lines:7"></div></section><section class="task "><h2><span class="no">5</span>Inheritance or not?</h2><p>For each pair, decide whether inheritance (<code>extends</code>) fits. Use the &quot;is a&quot; test and give a short reason.</p><ol><li><code>LongDistanceTrain</code> and <code>Train</code></li><li><code>Train</code> and <code>Wagon</code></li><li><code>TrainDriver</code> and <code>Employee</code></li><li><code>Timetable</code> and <code>Journey</code></li><li><code>Station</code> and <code>Platform</code></li></ol><div class="answer" style="--lines:5"></div></section><section class="task optional"><h2><span class="no">6</span>Optional challenge: staff model<span class="badge optional">Optional</span></h2><p>A railway operator employs train drivers, conductors and dispatchers. All have a staff number and a name; drivers have a licence class, conductors a list of languages, dispatchers a control centre. Sketch the classes with their fields and constructors (no methods needed). Where does <code>super(...)</code> appear?</p><div class="answer" style="--lines:8"></div></section><section class="task "><h2><span class="no">7</span>Exam-style task</h2><p>In the oral exam you get this code and the question: <em>&quot;The test fails. Find the cause, fix it, and explain to your group what </em><em><code>this</code></em><em> means here.&quot;</em></p><pre><code>public class Locomotive {
+    private int powerKw;
+
+    public Locomotive(int powerKw) {
+        powerKw = powerKw;
+    }
+
+    public int getPowerKw() {
+        return powerKw;
+    }
+}
+
+// in a test:
+assertEquals(6400, new Locomotive(6400).getPowerKw());   // fails: expected 6400 but was 0</code></pre><div class="answer" style="--lines:5"></div></section><section class="refs"><h2>References</h2><ul><li>Beck, K. (2003). <em>Test-driven development: By example</em>. Addison-Wesley.</li><li>Gosling, J., Joy, B., Steele, G., Bracha, G., Buckley, A., Smith, D., &amp; Bierman, G. (2025). <em>The Java language specification: Java SE 25 edition</em>. Oracle. https://docs.oracle.com/javase/specs/jls/se25/html/index.html</li><li>Oracle. (n.d.). <em>Classes and objects</em>. The Java Tutorials. https://docs.oracle.com/javase/tutorial/java/javaOO/index.html</li></ul></section>
+</main>
+</body>
+</html>
