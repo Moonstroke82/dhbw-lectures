@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Advanced Programming in Java – Worksheet 8: Reference Semantics, the Object Contract and Records</title>
+<link rel="stylesheet" href="../assets/worksheet.css">
+</head>
+<body>
+<nav class="top"><a href="index.html">&larr; All sessions</a> · <a href="session-08.html">Slides</a> · <a href="javascript:window.print()">Print / PDF</a></nav>
+<main>
+<header><p class="course">Advanced Programming in Java · Session 8</p>
+<h1>Worksheet: Reference Semantics, the Object Contract and Records</h1>
+<p class="sub">Practice tasks for references, equals and hashCode, value objects and records</p>
+<p class="meta">DHBW · Business Information Systems (Application Management) · Semester 2</p>
+<div class="namefield"><span>Name / team:</span><span>Date:</span></div></header>
+<div class="intro"><p>This worksheet lets you practise the concepts of session 8 on your own. All tasks can be done on paper; check your answers afterwards in IntelliJ. The programming exercises of the session (<code>SeatId</code>, <code>Booking</code>, <code>Connection</code>, <code>Itinerary</code>) are in the course project and are not repeated here. The terms follow the session slides, which are based on Bloch (2018), Evans (2004) and the Java Language Specification (Gosling et al., 2025).</p></div><section class="task "><h2><span class="no">1</span>Boxes and arrows</h2><p>Draw the variables and objects (boxes for objects, arrows for references) after the last line. Then give the printed values.</p><pre><code>class Wagon { int seats; Wagon(int s) { seats = s; } }
+static void add(Wagon w) { w.seats += 10; }
+static void swap(Wagon a, Wagon b) { Wagon t = a; a = b; b = t; }
+
+Wagon a = new Wagon(60), b = a, c = new Wagon(60);
+b.seats = 80;
+add(c);
+swap(a, c);
+System.out.println(a.seats + &quot; &quot; + b.seats + &quot; &quot; + c.seats + &quot; &quot; + (a == b) + &quot; &quot; + (a == c));</code></pre><div class="answer" style="--lines:6"></div></section><section class="task "><h2><span class="no">2</span><code>==</code> or <code>equals</code>?</h2><p>What is printed? Explain the surprising line.</p><pre><code>Integer i1 = 127, i2 = 127, i3 = 1000, i4 = 1000;
+System.out.println((i1 == i2) + &quot; &quot; + (i3 == i4) + &quot; &quot; + i3.equals(i4));</code></pre><div class="answer" style="--lines:4"></div></section><section class="task "><h2><span class="no">3</span>Find the bug</h2><p>The class below has <code>equals</code> and <code>hashCode</code>, but the last two results are <code>false</code>. Why? Fix it.</p><pre><code>class Platform {
+    final int number;
+    Platform(int number) { this.number = number; }
+
+    public boolean equals(Platform other) {
+        return other != null &amp;&amp; number == other.number;
+    }
+    public int hashCode() { return number; }
+}
+
+new Platform(3).equals(new Platform(3));                       // true
+Object p = new Platform(3);
+p.equals(new Platform(3));                                     // false
+new HashSet&lt;&gt;(List.of(new Platform(3))).contains(new Platform(3));  // false</code></pre><div class="answer" style="--lines:7"></div></section><section class="task "><h2><span class="no">4</span>Value object or entity?</h2><p>Decide for each class, and say which field(s) <code>equals</code> and <code>hashCode</code> should use.</p><ol><li><code>Money(int cents, String currency)</code></li><li><code>Passenger</code> with customer number, name, address</li><li><code>TimeOfDay(int hour, int minute)</code></li><li><code>Train</code> set with vehicle number, current position and current speed</li></ol><div class="answer" style="--lines:5"></div></section><section class="task "><h2><span class="no">5</span>Write a record</h2><p>Write a record <code>Delay(String train, int minutes, String reason)</code> with these rules: the train must not be blank, the minutes must not be negative, and a missing reason (<code>null</code>) is stored as <code>&quot;unknown&quot;</code>. Add a method <code>isSevere()</code> (more than 30 minutes).</p><div class="answer" style="--lines:10"></div></section><section class="task optional"><h2><span class="no">6</span>Optional challenge: a leaky record<span class="badge optional">Optional</span></h2><p>What is printed, and why is it a problem? How do you fix the record?</p><pre><code>record Leg(String from, List&lt;String&gt; stops) { }
+
+List&lt;String&gt; s = new ArrayList&lt;&gt;(List.of(&quot;A&quot;));
+Leg leg = new Leg(&quot;X&quot;, s);
+s.add(&quot;B&quot;);
+System.out.println(leg.stops());</code></pre><div class="answer" style="--lines:5"></div></section><section class="task "><h2><span class="no">7</span>Exam-style task</h2><p>In the oral exam: <em>&quot;A colleague overrode </em><em><code>equals</code></em><em> in the class </em><em><code>Ticket</code></em><em> but not </em><em><code>hashCode</code></em><em>. Explain what can go wrong, with an example from a </em><em><code>HashSet</code></em><em>, and state the rule that was broken.&quot;</em></p><div class="answer" style="--lines:7"></div></section><section class="refs"><h2>References</h2><ul><li>Bloch, J. (2018). <em>Effective Java</em> (3rd ed.). Addison-Wesley.</li><li>Evans, E. (2004). <em>Domain-driven design: Tackling complexity in the heart of software</em>. Addison-Wesley.</li><li>Gosling, J., Joy, B., Steele, G., Bracha, G., Buckley, A., Smith, D., &amp; Bierman, G. (2025). <em>The Java language specification: Java SE 25 edition</em>. Oracle. https://docs.oracle.com/javase/specs/jls/se25/html/index.html</li></ul></section>
+</main>
+</body>
+</html>
