@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Advanced Programming in Java – Worksheet 9: Polymorphism and Exam Preparation</title>
+<link rel="stylesheet" href="../assets/worksheet.css">
+</head>
+<body>
+<nav class="top"><a href="index.html">&larr; All sessions</a> · <a href="session-09.html">Slides</a> · <a href="javascript:window.print()">Print / PDF</a></nav>
+<main>
+<header><p class="course">Advanced Programming in Java · Session 9</p>
+<h1>Worksheet: Polymorphism and Exam Preparation</h1>
+<p class="sub">Practice tasks for dynamic binding and a review across the whole course</p>
+<p class="meta">DHBW · Business Information Systems (Application Management) · Semester 2</p>
+<div class="namefield"><span>Name / team:</span><span>Date:</span></div></header>
+<div class="intro"><p>This worksheet lets you practise polymorphism and review the whole course. All tasks can be done on paper; check your answers afterwards in IntelliJ. The programming exercises of the session (the fleet and the mock exam <code>ReservationSystem</code>) are in the course project and are not repeated here. These are practice tasks — the real exam tasks are different. The terms follow the session slides, which are based on Bloch (2018), Martin (2003) and the Java Language Specification (Gosling et al., 2025).</p></div><section class="task "><h2><span class="no">1</span>Which method runs?</h2><pre><code>class Announcement {
+    String text() { return &quot;Attention&quot;; }
+    String full() { return text() + &quot;!&quot;; }
+}
+class Delay extends Announcement {
+    @Override String text() { return &quot;Delay&quot;; }
+}
+class Platform extends Delay {
+    @Override String full() { return &quot;[&quot; + super.full() + &quot;]&quot;; }
+}
+static String show(Announcement a) { return &quot;A:&quot; + a.text(); }
+static String show(Delay d)        { return &quot;D:&quot; + d.text(); }
+
+Announcement a = new Delay();
+Delay d = new Platform();
+Announcement p = new Platform();</code></pre><p>What do these return? (a) <code>a.full()</code> (b) <code>d.full()</code> (c) <code>p.text()</code> (d) <code>show(a)</code> (e) <code>show(d)</code> (f) <code>show((Delay) a)</code></p><div class="answer" style="--lines:6"></div></section><section class="task "><h2><span class="no">2</span>Replace the type checks</h2><p>Refactor this method so that it works with polymorphism. Which classes get which method? What happens when a new type <code>NightTrain</code> (sleeper surcharge 30 euros) is added — before and after?</p><pre><code>int surchargeCents(Train t) {
+    if (t instanceof HighSpeedTrain) return 500;
+    if (t instanceof RegionalTrain) return 0;
+    if (t instanceof Intercity) return 200;
+    return 0;
+}</code></pre><div class="answer" style="--lines:8"></div></section><section class="task "><h2><span class="no">3</span>Find the concepts</h2><p>Name <strong>six</strong> concepts from the course that appear in this code, with the line or element where you see each.</p><pre><code>public record Delay(String train, int minutes) implements Comparable&lt;Delay&gt; {
+    public Delay {
+        if (minutes &lt; 0) throw new IllegalArgumentException(&quot;minutes &lt; 0&quot;);
+    }
+    @Override
+    public int compareTo(Delay other) {
+        return Integer.compare(minutes, other.minutes);
+    }
+}
+
+Map&lt;String, List&lt;Delay&gt;&gt; byTrain = delays.stream()
+        .filter(d -&gt; d.minutes() &gt; 5)
+        .collect(Collectors.groupingBy(Delay::train));</code></pre><div class="answer" style="--lines:7"></div></section><section class="task "><h2><span class="no">4</span>True or false?</h2><p>Decide and give a one-sentence reason.</p><ol><li>An interface can have a constructor.</li><li><code>List&lt;Integer&gt;</code> is a subtype of <code>List&lt;Number&gt;</code>.</li><li>A <code>finally</code> block runs even if the <code>try</code> block returns.</li><li>Two objects that are equal according to <code>equals</code> may have different hash codes.</li><li>A static method can call an instance method of the same class without an object.</li><li><code>switch</code> expressions with the arrow syntax have no fall-through.</li><li>A record&#x27;s fields can be changed with setters.</li><li><code>&amp;&amp;</code> evaluates the right side only if the left side is <code>true</code>.</li></ol><div class="answer" style="--lines:8"></div></section><section class="task "><h2><span class="no">5</span>Model a scenario</h2><p><em>Long-distance trains offer bike spaces. Each train has a number of bike spaces; a passenger can book one bike space for a journey. Bike spaces are only available in some wagons. A booking can be cancelled up to one hour before departure; later cancellations are refused.</em></p><p>Sketch the classes (fields), their relationships with cardinalities, one enum, and the signature of the method <code>cancel</code> including its exception. Justify two decisions.</p><div class="answer" style="--lines:10"></div></section><section class="task "><h2><span class="no">6</span>Exam-style task</h2><p>Coding part, on paper or at the computer (15 minutes): extend the <code>ReservationSystem</code> of the mock exam with a method that returns, for each wagon, the number of free seats, sorted by wagon number — e.g. <code>{1=2, 2=1, 3=1}</code>. Use a stream. Then explain your choice of collection for the result.</p><div class="answer" style="--lines:8"></div></section><section class="refs"><h2>References</h2><ul><li>Bloch, J. (2018). <em>Effective Java</em> (3rd ed.). Addison-Wesley.</li><li>Gosling, J., Joy, B., Steele, G., Bracha, G., Buckley, A., Smith, D., &amp; Bierman, G. (2025). <em>The Java language specification: Java SE 25 edition</em>. Oracle. https://docs.oracle.com/javase/specs/jls/se25/html/index.html</li><li>Martin, R. C. (2003). <em>Agile software development: Principles, patterns, and practices</em>. Prentice Hall.</li></ul></section>
+</main>
+</body>
+</html>
