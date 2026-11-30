@@ -43,7 +43,7 @@ Students can apply their knowledge to practice-oriented data analytics problems,
 
 ## Link to the 6th-semester project
 
-The two partner companies of the module *Project Data Engineering and Analytics* (semester 6) introduce their projects in the **first session** of this module. Students split into two project teams and can start preparing (problem understanding, stakeholders, data situation) during semester 5. Company names appear only in the offline slides (PPTX), never on the public website.
+The partner companies of the module *Project Data Engineering and Analytics* (semester 6) introduce their real customer projects in the **first session** of this module; the number of companies and projects can change every semester. Students split into project teams and can start preparing (problem understanding, stakeholders, data situation) during semester 5. Company names appear only in the offline slides (PPTX), never on the public website.
 
 ## Literature (from module handbook)
 

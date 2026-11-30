@@ -19,7 +19,7 @@ Not covered elsewhere — and therefore the core of this course: analytical SQL 
 
 **Hands-on tooling:** Python + Jupyter; **DuckDB** for the data warehouse, OLAP and analytical SQL (runs in-process on macOS and Windows, no server needed); scikit-learn and statsmodels for ML and time series; **PySpark** for big data (local mode, or a free cloud notebook if local Java setup is a problem); **Streamlit** for a small analytics portal/dashboard. All labs use public datasets.
 
-**Link to semester 6:** in session 1 the two partner companies present their projects for *Project Data Engineering and Analytics*, and students split into two teams. Company names go only in the offline PPTX.
+**Link to semester 6:** in session 1 the partner companies present their real customer projects for *Project Data Engineering and Analytics* (number of companies and projects varies by semester), and students split into project teams. Company names go only in the offline PPTX.
 
 Legend for learning-outcome links: **SC** subject competence · **MC** methodological competence · **PSC** personal/social · **OC** overarching (see [MODULE.md](MODULE.md)).
 

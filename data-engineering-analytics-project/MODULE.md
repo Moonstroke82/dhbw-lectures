@@ -39,7 +39,7 @@ The project builds on content of earlier modules, especially Data Engineering an
 
 ## Organisation (agreed 2026-10-07)
 
-- **Two partner companies, two projects.** The course splits into two project teams, one per company.
+- **Real customer projects with partner companies.** The number of partner companies and projects can change every semester; the course splits into project teams accordingly (one or more teams per project).
 - **Head start in semester 5:** the companies introduce their projects in the first session of *Data Analytics*, so teams can form and start preparing during semester 5.
 - **Semester 6 is implementation only.** Plenary meetings (about 10 h): kickoff, mid-term presentation, final presentation. No lectures in between. The remaining ~40 h are independent team work that teams plan themselves.
 - Company names and project details appear only in the offline slides (PPTX), never on the public website.

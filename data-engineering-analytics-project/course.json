@@ -7,8 +7,8 @@
   "assessment": "Project",
   "first_run": null,
   "icon": "project",
-  "tagline": "Two real projects with partner companies: teams build a data pipeline and an analytics solution from kickoff to final presentation.",
-  "chips": ["Semester 6", "Two partner projects", "Kickoff · Mid-term · Final", "Project"],
+  "tagline": "Real customer projects with partner companies: teams build a data pipeline and an analytics solution from kickoff to final presentation.",
+  "chips": ["Semester 6", "Real customer projects", "Kickoff · Mid-term · Final", "Project"],
   "roadmap_title": "Project roadmap",
   "outcomes": [
     "Carry out a data engineering and analytics project for a real partner",

@@ -2,9 +2,9 @@
 
 Semester 6, DSKI. 50 h contact time + 100 h self-study. Assessment: project.
 
-**Set-up:** two partner companies, two projects; the course splits into two teams. The projects are introduced in session 1 of *Data Analytics* (semester 5), so teams have a head start. Semester 6 is implementation only: the plenary meetings are **kickoff, mid-term presentation and final presentation**. Company names appear only in the offline PPTX.
+**Set-up:** real customer projects with partner companies; the number of companies and projects can change every semester, and the course splits into project teams accordingly. The projects are introduced in session 1 of *Data Analytics* (semester 5), so teams have a head start. Semester 6 is implementation only: the plenary meetings are **kickoff, mid-term presentation and final presentation**. Company names appear only in the offline PPTX.
 
-**Team size:** each team is about half the course, so too large for one undivided team. Proposal: each team organises itself into sub-teams (e.g. data engineering, analytics, product and project management) with a product owner contact at the company and rotating roles.
+**Team size:** depending on the number of projects, a team can be a large part of the course, too large for one undivided team. Proposal: each team organises itself into sub-teams (e.g. data engineering, analytics, product and project management) with a product owner contact at the company and rotating roles.
 
 Legend for learning-outcome links: **SC** subject competence · **MC** methodological competence · **PSC** personal/social · **OC** overarching (see [MODULE.md](MODULE.md)).
 
@@ -12,7 +12,7 @@ Legend for learning-outcome links: **SC** subject competence · **MC** methodolo
 
 | # | Milestone | Contents | Result | LO |
 |---|---|---|---|---|
-| Prep | **Project pitches and team formation** | Partner companies present their projects in Data Analytics session 1; students choose a project; two teams | Team lists | PSC |
+| Prep | **Project pitches and team formation** | Partner companies present their projects in Data Analytics session 1; students choose a project; teams are formed | Team lists | PSC |
 | Prep | **Project understanding** | Business goals and success criteria; stakeholder analysis; as-is process analysis; first data inventory; data access and confidentiality agreements; initial backlog | Short project brief | MC, PSC, OC |
 
 ## Part B — Implementation (semester 6)
