@@ -9,6 +9,7 @@
   "icon": "code",
   "tagline": "Advanced object-oriented programming in Java, from class hierarchies to generics and streams, using the IT of a railway operator.",
   "chips": ["Semester 2", "27 hours", "9 sessions", "Joint group exam"],
+  "guides": [{"title": "Setup guide: Java, IntelliJ and the course project", "href": "setup.html"}],
   "credit": "Based on course material by Thorsten Eckstein, used and adapted with his permission.",
   "outcomes": [
     "Model a business domain as classes, interfaces and associations",

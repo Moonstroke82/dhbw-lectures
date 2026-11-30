@@ -147,9 +147,12 @@ def render(src, out_path, solutions=False, private=None):
             body.append(f'<section class="refs"><h2>{inline(s["title"])}</h2>{inner}</section>')
         else:
             body.append(f'<h3>{inline(s["title"])}{badge}</h3>{inner}')
-    title = f'{meta.get("course", "")} – Worksheet {meta.get("session", "")}: {meta.get("title", "")}'
+    guide = meta.get("kind") == "guide"  # one-page guide (e.g. setup): no session, no name field
+    kind = "Guide" if guide else "Worksheet"
+    title = (f'{meta.get("course", "")} – Guide: {meta.get("title", "")}' if guide
+             else f'{meta.get("course", "")} – Worksheet {meta.get("session", "")}: {meta.get("title", "")}')
     version = '<p class="version">Lecturer version with solutions – do not publish</p>' if solutions else ""
-    slides = f'<a href="session-{str(meta.get("session", "")).zfill(2)}.html">Slides</a> · ' if not solutions else ""
+    slides = f'<a href="session-{str(meta.get("session", "")).zfill(2)}.html">Slides</a> · ' if not solutions and not guide else ""
     page = f"""<!doctype html>
 <html lang="en">
 <head>
@@ -161,11 +164,11 @@ def render(src, out_path, solutions=False, private=None):
 <body>
 <nav class="top">{'<a href="index.html">&larr; All sessions</a> · ' + slides if not solutions else ''}<a href="javascript:window.print()">Print / PDF</a></nav>
 <main>
-<header><p class="course">{esc(meta.get("course", ""))} · Session {esc(meta.get("session", ""))}</p>
-<h1>Worksheet: {inline(meta.get("title", ""))}</h1>
+<header><p class="course">{esc(meta.get("course", ""))}{'' if guide else ' · Session ' + esc(meta.get("session", ""))}</p>
+<h1>{kind}: {inline(meta.get("title", ""))}</h1>
 {f'<p class="sub">{inline(meta["subtitle"])}</p>' if meta.get("subtitle") else ''}
 <p class="meta">{esc(meta.get("program", ""))}</p>{version}
-<div class="namefield"><span>Name / team:</span><span>Date:</span></div></header>
+{'' if guide else '<div class="namefield"><span>Name / team:</span><span>Date:</span></div>'}</header>
 {"".join(body)}
 </main>
 </body>

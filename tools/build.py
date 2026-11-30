@@ -74,6 +74,13 @@ def build_worksheet(src):
     print(f"built {course}/{name}: {n} tasks -> docs/{course}/{name}.html, build/{course}/{name}-solutions.html")
 
 
+def build_guide(src):
+    """<course>/guides/<name>.md -> docs/<course>/<name>.html (public, same renderer as worksheets)."""
+    course = src.parent.parent.name
+    _, n = worksheet.render(src, ROOT / "docs" / course / f"{src.stem}.html")
+    print(f"built {course}/{src.stem}: {n} steps -> docs/{course}/{src.stem}.html")
+
+
 def write_indexes(built):
     docs = ROOT / "docs"
     (docs / "assets").mkdir(parents=True, exist_ok=True)
@@ -94,11 +101,14 @@ def main():
     args = ap.parse_args()
     files = [Path(f).resolve() for f in args.files] or (sorted(ROOT.glob("*/slides/session-*.md"))
                                                          + sorted(ROOT.glob("*/slides/portfolio.md"))
-                                                         + sorted(ROOT.glob("*/worksheets/session-*.md")))
+                                                         + sorted(ROOT.glob("*/worksheets/session-*.md"))
+                                                         + sorted(ROOT.glob("*/guides/*.md")))
     built = [build(f, args) for f in files if f.parent.name == "slides"]
     for f in files:
         if f.parent.name == "worksheets":
             build_worksheet(f)
+        elif f.parent.name == "guides":
+            build_guide(f)
     write_indexes(built)
 
 

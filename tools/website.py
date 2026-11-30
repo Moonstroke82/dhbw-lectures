@@ -144,6 +144,7 @@ def course_page(slug, c, courses, available, worksheets, portfolio=False):
         f"Semester {c['semester']}", f"{c['hours']} hours", f"{n_sessions(c)} sessions", c["assessment"]))
     outcomes = "".join(f'<li><span class="ck">{ICONS["check"]}</span>{esc(o)}</li>' for o in c["outcomes"])
     credit = f'<p class="credit">{esc(c["credit"])}</p>' if c.get("credit") else ""
+    credit += "".join(f'<a class="guide-link" href="{esc(g["href"])}">{esc(g["title"])} →</a>' for g in c.get("guides", []))
     parts = ""
     for code, title, sessions in c["plan"]:
         items = ""
@@ -239,6 +240,7 @@ h2 {{ color:var(--primary); font-size:30px; margin:0 0 24px; }}
 kbd {{ background:var(--light); border:1px solid var(--border); border-bottom-width:2px; border-radius:4px; padding:0 6px; font-size:13px; }}
 code {{ background:var(--light); padding:1px 5px; border-radius:4px; }}
 .credit {{ margin:14px 0 0; font-size:14px; opacity:.85; }}
+.guide-link {{ display:inline-block; margin:16px 16px 0 0; padding:8px 16px; border-radius:6px; background:#fff; color:var(--accent); font-weight:700; text-decoration:none; }}
 .outcomes ul {{ list-style:none; padding:0; margin:0 0 56px; display:grid; grid-template-columns:repeat(auto-fit, minmax(300px, 1fr)); gap:14px 32px; }}
 .outcomes li {{ display:flex; gap:12px; align-items:flex-start; }}
 .ck {{ flex:none; width:24px; height:24px; border-radius:50%; background:#fce6e8; color:var(--accent); display:inline-flex; padding:4px; }}
