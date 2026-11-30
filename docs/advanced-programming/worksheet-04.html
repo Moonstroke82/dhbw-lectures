@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Advanced Programming in Java – Worksheet 4: Collections, Control Structures and Operators</title>
+<link rel="stylesheet" href="../assets/worksheet.css">
+</head>
+<body>
+<nav class="top"><a href="index.html">&larr; All sessions</a> · <a href="session-04.html">Slides</a> · <a href="javascript:window.print()">Print / PDF</a></nav>
+<main>
+<header><p class="course">Advanced Programming in Java · Session 4</p>
+<h1>Worksheet: Collections, Control Structures and Operators</h1>
+<p class="sub">Practice tasks for choosing and using collections, loops, switch and logical operators</p>
+<p class="meta">DHBW · Business Information Systems (Application Management) · Semester 2</p>
+<div class="namefield"><span>Name / team:</span><span>Date:</span></div></header>
+<div class="intro"><p>This worksheet lets you practise the concepts of session 4 on your own. All tasks can be done on paper; check your answers afterwards in IntelliJ. The programming exercises of the session (<code>TrainConsist</code>, <code>StationDirectory</code>, <code>DispatchRules</code>) are in the course project and are not repeated here. The terms follow the session slides, which are based on the Java Tutorials (Oracle, n.d.), the Java Language Specification (Gosling et al., 2025) and Bloch (2018).</p></div><section class="task "><h2><span class="no">1</span>Choose the collection</h2><p>Choose an interface <strong>and</strong> an implementation for each case and give one reason.</p><ol><li>The stops of a journey, in the order the train calls at them</li><li>The platforms where a train has ever departed (each only once, sorted by number)</li><li>Seat number → passenger name for one wagon</li><li>Passengers waiting at the ticket counter</li><li>Train numbers that are cancelled today (only &quot;is it cancelled?&quot; matters)</li></ol><div class="answer" style="--lines:6"></div></section><section class="task "><h2><span class="no">2</span>Predict the state</h2><p>What is printed? Explain each line.</p><pre><code>List&lt;String&gt; l = new ArrayList&lt;&gt;(List.of(&quot;A&quot;, &quot;B&quot;, &quot;C&quot;, &quot;B&quot;));
+l.add(1, &quot;X&quot;);
+l.remove(&quot;B&quot;);
+System.out.println(l + &quot; &quot; + l.indexOf(&quot;B&quot;) + &quot; &quot; + l.size());
+
+Map&lt;String, Integer&gt; delays = new HashMap&lt;&gt;();
+delays.put(&quot;RE 4&quot;, 3);
+delays.put(&quot;RE 4&quot;, 5);
+delays.put(&quot;S 1&quot;, 0);
+System.out.println(delays.get(&quot;RE 4&quot;) + &quot; &quot; + delays.size() + &quot; &quot; + delays.get(&quot;RB 1&quot;));</code></pre><div class="answer" style="--lines:5"></div></section><section class="task "><h2><span class="no">3</span>Loops by hand</h2><p>What are the values of <code>x</code> and <code>c</code> after the loops? Trace the loops step by step.</p><pre><code>int x = 0;
+for (int i = 0; i &lt;= 5; i += 2) {
+    x += i;
+}
+
+int n = 10, c = 0;
+while (n &gt; 1) {
+    n /= 2;
+    c++;
+}</code></pre><div class="answer" style="--lines:4"></div></section><section class="task "><h2><span class="no">4</span>From <code>if</code> to <code>switch</code></h2><p>Rewrite this method with a <code>switch</code> <strong>expression</strong>. Which problem of the classic <code>switch</code> statement does the expression avoid?</p><pre><code>String platformSide(int platform) {
+    if (platform == 1 || platform == 2) {
+        return &quot;east&quot;;
+    } else if (platform == 3 || platform == 4) {
+        return &quot;west&quot;;
+    } else {
+        return &quot;unknown&quot;;
+    }
+}</code></pre><div class="answer" style="--lines:7"></div></section><section class="task "><h2><span class="no">5</span>Operators and short-circuit</h2><ol><li>With <code>boolean t = true, f = false;</code> — what is the value of each expression? (a) <code>t || f &amp;&amp; f</code> (b) <code>(t || f) &amp;&amp; f</code> (c) <code>!t ^ f</code> (d) <code>f &amp;&amp; t | t</code></li><li>Why does this line never throw a <code>NullPointerException</code>, and what would change with <code>&amp;</code>? <code>if (delays != null &amp;&amp; !delays.isEmpty()) { … }</code></li></ol><div class="answer" style="--lines:6"></div></section><section class="task optional"><h2><span class="no">6</span>Optional challenge: departures per hour<span class="badge optional">Optional</span></h2><p>You get a <code>List&lt;String&gt;</code> of departure times like <code>&quot;07:12&quot;</code>, <code>&quot;07:45&quot;</code>, <code>&quot;08:03&quot;</code>. Describe (in code or in words) how you build a sorted overview &quot;hour → number of departures&quot;, e.g. <code>07 → 2, 08 → 1</code>. Which collection do you use, and which loop?</p><div class="answer" style="--lines:7"></div></section><section class="task "><h2><span class="no">7</span>Exam-style task</h2><p>At the computer in the exam you get this method and the question: <em>&quot;The test </em><em><code>removesPunctualTrains</code></em><em> fails with a </em><em><code>ConcurrentModificationException</code></em><em>. Fix the method and explain the cause.&quot;</em></p><pre><code>public void removePunctual(List&lt;Integer&gt; delays) {
+    for (Integer d : delays) {
+        if (d &lt;= 5) {
+            delays.remove(d);
+        }
+    }
+}</code></pre><div class="answer" style="--lines:7"></div></section><section class="refs"><h2>References</h2><ul><li>Bloch, J. (2018). <em>Effective Java</em> (3rd ed.). Addison-Wesley.</li><li>Gosling, J., Joy, B., Steele, G., Bracha, G., Buckley, A., Smith, D., &amp; Bierman, G. (2025). <em>The Java language specification: Java SE 25 edition</em>. Oracle. https://docs.oracle.com/javase/specs/jls/se25/html/index.html</li><li>Oracle. (n.d.). <em>Collections</em>. The Java Tutorials. https://docs.oracle.com/javase/tutorial/collections/index.html</li></ul></section>
+</main>
+</body>
+</html>
