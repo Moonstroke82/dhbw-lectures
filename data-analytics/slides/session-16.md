@@ -330,30 +330,23 @@ Teams 12 min, then 3 min: two volunteer teams read their titles aloud; the room 
 
 # Partner Projects: Status Before Semester 6
 
-::: columns
-**Project A: {{private:partner_a|Partner Company A}}**
+One partner company, **four projects** — one per project group:
 
-**Topic:** {{private:partner_a_topic|Presented by the partner company in session 1}}
+| Group | Members |
+|---|---|
+| Project 1 | {{private:group_1|Group list on the course platform}} |
+| Project 2 | {{private:group_2|Group list on the course platform}} |
+| Project 3 | {{private:group_3|Group list on the course platform}} |
+| Project 4 | {{private:group_4|Group list on the course platform}} |
 
-- Project brief: status and open points
-- Data access: requested, granted, open?
-- Next contact with the partner
-|||
-**Project B: {{private:partner_b|Partner Company B}}**
-
-**Topic:** {{private:partner_b_topic|Presented by the partner company in session 1}}
-
-- Project brief: status and open points
-- Data access: requested, granted, open?
-- Next contact with the partner
-:::
+Each group in two sentences: **Pflichtenheft** status · **data access** requested, granted or open? · **next contact** with the partner
 
 ::: callout
 Partner information stays **confidential**: no names, data or screenshots in public repositories, chats or the case study.
 :::
 
 ::: notes
-Short status check only — the group case study uses public data and is separate from the partner projects. Each team says in two sentences where the project brief stands and what it needs before the semester-6 kickoff. Company names and topics are filled in only in the offline PPTX (from tools/local.json); the public web version shows the placeholders. Do not write any status or findings into this file — notes are public; record them in the lecturer's private notes for the project module.
+Short status check only, about one minute per group — the group case study uses public data and is separate from the partner projects. Each group says where its project stands after the Lastenheft and Pflichtenheft and what it needs before the semester-6 kickoff. Group lists are filled in only in the offline PPTX (from tools/local.json); the public web version shows the fallback text. Do not write any status or findings into this file — notes are public; record them in the lecturer's private notes for the project module.
 :::
 
 ---

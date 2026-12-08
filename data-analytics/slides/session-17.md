@@ -257,30 +257,23 @@ The project plan suggests Scrum with sprints (module W4DSKI_404). The Scrum Guid
 
 ---
 
-# Project A: {{private:partner_a|Partner Company A}}
+# Four Projects, One Partner: Ready for the Kickoff?
 
-**Topic:** {{private:partner_a_topic|Presented by the partner company in session 1}}
+| Group | Members |
+|---|---|
+| Project 1 | {{private:group_1|Group list on the course platform}} |
+| Project 2 | {{private:group_2|Group list on the course platform}} |
+| Project 3 | {{private:group_3|Group list on the course platform}} |
+| Project 4 | {{private:group_4|Group list on the course platform}} |
 
-- Status of the project brief: goal, stakeholders, as-is process, data inventory
-- Agreements still open: data access, confidentiality, results, code hosting
-- First steps for the kickoff: charter draft, sub-teams, contact person
+Each group, in two sentences per point:
 
-::: notes
-Team A states in two minutes where it stands. Company name and topic are filled in only in the offline PPTX (from tools/local.json); the public web version shows a placeholder. Do not write any project details into this file — notes are public. The open agreements (data access, NDA, intellectual property of results, where code is hosted) must be settled with the company before the kickoff; note them in the lecturer's private notes for the project module.
-:::
-
----
-
-# Project B: {{private:partner_b|Partner Company B}}
-
-**Topic:** {{private:partner_b_topic|Presented by the partner company in session 1}}
-
-- Status of the project brief: goal, stakeholders, as-is process, data inventory
-- Agreements still open: data access, confidentiality, results, code hosting
-- First steps for the kickoff: charter draft, sub-teams, contact person
+- **Status:** Pflichtenheft confirmed? Goal, stakeholders, data inventory
+- **Still open:** data access, confidentiality, rights to results, code hosting
+- **First steps:** charter draft, sub-teams, contact person at the partner
 
 ::: notes
-Team B, same structure as team A so the two teams can compare. Same confidentiality rule: no project details in this public file. If a team has no data access yet, agree today who requests it formally and by when — access delays were the most common risk named in session 10.
+Four groups, one partner company, four projects — same structure for every group so they can compare and spot shared dependencies (for example the same data source or the same contact person at the partner). Group lists are filled in only in the offline PPTX (from tools/local.json); the public web version shows the fallback text. Do not write any project details into this file — notes are public. The open agreements (data access, NDA, intellectual property of results, where code is hosted) are best settled once with the company for all four projects before the kickoff; note them in the lecturer's private notes for the project module. If a group has no data access yet, agree today who requests it formally and by when — access delays were the most common risk named in session 10.
 :::
 
 ---
