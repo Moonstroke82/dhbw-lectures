@@ -63,7 +63,7 @@ Names come from tools/local.json (gitignored) and appear only in the offline PPT
 | 8 · ML use-case lab | **Notebook 2** | Case study proposal (session 6 + 2 weeks) |
 | 10 · Lab workshop | | Notebook 2 (session 8 + 2 weeks) · Lastenheft |
 | 14 · Forecasting at scale | **Notebook 3** | Pflichtenheft (session 10 + 2 weeks) |
-| 16–17 · Workshop and presentations | | Notebook 3 (session 14 + 2 weeks) · Case study |
+| 16–17 · Workshop and presentations | | Notebook 3 (12 Jan 2027, after the Christmas break) · Case study |
 
 ::: notes
 Hand-ins are listed in the row of the first session on or after the deadline; the exact dates depend on the timetable. The case study starts in session 6 on purpose: Part A is complete, the dashboard option (Streamlit) has just been taught, and groups have more than half of the semester — not only the last weeks before the exams. The case study proposal is short and only checked (go / adjust), not graded on its own.
@@ -145,7 +145,7 @@ Full brief and suggested rubric: session 8 deck. The feature table from the sess
 
 # Notebook 3: Time Series Forecast
 
-**Kickoff:** session 14 · **Hand-in:** session 14 + 2 weeks · builds on sessions 11–13
+**Kickoff:** session 14 · **Hand-in:** Tue 12 January 2027 (after the Christmas break) · builds on sessions 11–13
 
 - **Track A — Energy demand:** the daily electricity series of sessions 11–13, 14 days ahead
 - **Track B — Tourism demand:** many regional series, 8 quarters ahead, at all levels
