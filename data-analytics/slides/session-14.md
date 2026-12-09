@@ -420,6 +420,8 @@ Portfolio notebook 3
 
 # Portfolio Notebook 3: The Brief
 
+**Kickoff:** today · **Hand-in:** Tuesday, 12 January 2027, 23:59 · 15 % of the portfolio
+
 - **Work in groups of three** on **one** forecasting case, from the business question to a recommendation
 - **Track A — Energy demand:** the daily vic_elec series of sessions 11–13, 14 days ahead
 - **Track B — Tourism demand:** the 304 tourism series, 8 quarters ahead, at all levels
@@ -435,7 +437,7 @@ Own compilation based on Hyndman and Athanasopoulos (2021, Chapter 5) and Chapma
 :::
 
 ::: notes
-Portfolio table in the session plan: three lab notebooks in groups of three (DWH/OLAP/SQL, ML use case, time series forecast), each with a short written assessment of method suitability — together 45 % of the portfolio. As for notebook 2, the official brief (deadline, format, assessment criteria) is published separately on the course platform; the slides give the content expectations only. Track A reuses the lab work of sessions 11–13 and adds an anomaly screening and a final method choice; track B is new and closer to retail practice. Both tracks are equally valued. Worksheets 11–14 contain practice tasks in the same style; they are training material, not the notebook.
+Portfolio table in the session plan: three lab notebooks in groups of three (DWH/OLAP/SQL, ML use case, time series forecast), each with a short written assessment of method suitability — together 45 % of the portfolio. The hand-in was moved from 29 December to 12 January because of the Christmas break. As for notebook 2, the official brief (format, assessment criteria) is published separately on the course platform; the slides give the content expectations only. Track A reuses the lab work of sessions 11–13 and adds an anomaly screening and a final method choice; track B is new and closer to retail practice. Both tracks are equally valued. Worksheets 11–14 contain practice tasks in the same style; they are training material, not the notebook.
 :::
 
 ---
