@@ -207,9 +207,9 @@ def render(deck, out_path):
             _runs(tf.paragraphs[0], sl.title, theme.TITLE_SIZE, color="primary", bold=True)
             _rect(slide, theme.TITLE[0], theme.RULE_Y, 60, 3, "accent")
             if "optional" in sl.classes:
-                _badge(slide, "OPTIONAL · SELF-STUDY", "optional")
+                _badge(slide, theme.label(deck.meta, "optional"), "optional")
             elif "exercise" in sl.classes:
-                _badge(slide, "EXERCISE", "accent")
+                _badge(slide, theme.label(deck.meta, "exercise"), "accent")
             refs = "references" in sl.classes
             for el in sl.layout:
                 k = el["kind"]

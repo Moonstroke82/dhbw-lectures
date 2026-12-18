@@ -62,6 +62,10 @@ Speaker notes (PPTX only; included in HTML only with --notes).
 
 Slides are separated by a line containing only `---`.
 
+**Language:** add `lang: de` to the front matter of slides, worksheets and guides of a German course; labels (Termin, ÜBUNG, Lösung, Hinweis …) and the HTML `lang` attribute follow it. Default is English.
+
+**Unpublished courses:** with `"publish": false` in `<course>/course.json`, the build writes the web version to `build/<course>/web/` (with its own index page) instead of `docs/`, and the course is not listed on the website. A private key `lecturer@<course>` in `tools/local.json` overrides `lecturer` for that course's PPTX.
+
 The lecturer name is not stored in the slide files (they are public). It comes from `tools/local.json` (gitignored), e.g. `{"lecturer": "Name"}`, and appears on the PPTX title slide only.
 
 Other private values (e.g. partner company names) use a placeholder `{{private:key|Public fallback}}` anywhere in a slide file. The PPTX gets the value of `key` from `tools/local.json`; the public HTML always shows the fallback text. Never write the private value itself into a slide file, including speaker notes (the Markdown is public).

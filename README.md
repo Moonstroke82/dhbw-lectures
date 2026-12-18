@@ -10,6 +10,7 @@ Lecture material for DHBW bachelor programmes: Digital Business Management (Busi
 | [it-management-eam](it-management-eam/MODULE.md) | Business IT | IT Management and Enterprise Architecture Management | 4 | 55 h | Written exam | 2028 |
 | [advanced-programming](advanced-programming/MODULE.md) | WWI…AMA | Advanced Programming, Algorithms and Data Structures (W4WI_104), Java part | 2 | 27 h (Java part, for now) | Joint group exam (oral + at the computer) | 2027 |
 | [data-analytics](data-analytics/MODULE.md) | DSKI | Data Analytics | 5 | 50 h | Portfolio | open |
+| [projektmanagement](projektmanagement/MODULE.md) | WWI | Projektmanagement (W4WI_202) — German, **not published on the website** | – | 55 × 45 min | Exam + project report with presentation | 2027 |
 | [data-engineering-analytics-project](data-engineering-analytics-project/MODULE.md) | DSKI | Project Data Engineering and Analytics | 6 | 50 h | Project | open |
 
 ## Outputs

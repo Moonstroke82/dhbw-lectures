@@ -94,9 +94,9 @@ def render_slide(sl, deck, n, include_notes, img_map):
         refs = "references" in sl.classes
         parts = [f'<h2 class="stitle">{inline(sl.title)}</h2><div class="rule"></div>']
         if "optional" in sl.classes:
-            parts.append('<div class="badge optional">OPTIONAL · SELF-STUDY</div>')
+            parts.append(f'<div class="badge optional">{theme.label(m, "optional")}</div>')
         elif "exercise" in sl.classes:
-            parts.append('<div class="badge exercise">EXERCISE</div>')
+            parts.append(f'<div class="badge exercise">{theme.label(m, "exercise")}</div>')
         for el in sl.layout:
             k = el["kind"]
             if k == "text":
@@ -140,7 +140,7 @@ def render(deck, out_path, include_notes=False):
     plugins = "[RevealNotes]" if include_notes else "[]"
     notes_js = f'<script src="{REVEAL}/plugin/notes/notes.js"></script>' if include_notes else ""
     page = f"""<!doctype html>
-<html lang="en">
+<html lang="{m.get("lang", "en")}">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -149,7 +149,7 @@ def render(deck, out_path, include_notes=False):
 <link rel="stylesheet" href="../assets/slides.css">
 </head>
 <body>
-<a class="home" href="index.html">&larr; All sessions</a>
+<a class="home" href="index.html">&larr; {theme.label(m, "all")}</a>
 <div class="reveal"><div class="slides">
 {slides}
 </div></div>

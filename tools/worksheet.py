@@ -51,7 +51,8 @@ def load(path, private=None):
     return meta, [s for s in sections if s["title"] or s["blocks"]]
 
 
-def blocks_html(blocks, solutions, img_map):
+def blocks_html(blocks, solutions, img_map, meta=None):
+    meta = meta or {}
     out = []
     for b in blocks:
         t = b["type"]
@@ -72,25 +73,25 @@ def blocks_html(blocks, solutions, img_map):
             out.append(f'<p class="fig"><img src="{img_map.get(b["src"], b["src"])}" alt="{esc(b["alt"])}" '
                        f'style="width:{esc(width)}"></p>')
         elif t == "callout":
-            out.append(f'<div class="callout">{blocks_html(b["blocks"], solutions, img_map)}</div>')
+            out.append(f'<div class="callout">{blocks_html(b["blocks"], solutions, img_map, meta)}</div>')
         elif t == "hint":
-            out.append(f'<details class="hint"><summary>Hint</summary>{blocks_html(b["blocks"], solutions, img_map)}</details>')
+            out.append(f'<details class="hint"><summary>{theme.label(meta, "hint")}</summary>{blocks_html(b["blocks"], solutions, img_map, meta)}</details>')
         elif t == "answer":
             if not solutions:
-                inner = blocks_html(b["blocks"], solutions, img_map)
+                inner = blocks_html(b["blocks"], solutions, img_map, meta)
                 out.append(f'<div class="answer" style="--lines:{b["lines"]}">{inner}</div>')
         elif t == "solution":
             if solutions:
-                out.append(f'<div class="solution"><p class="lab">Solution</p>{blocks_html(b["blocks"], solutions, img_map)}</div>')
+                out.append(f'<div class="solution"><p class="lab">{theme.label(meta, "solution")}</p>{blocks_html(b["blocks"], solutions, img_map, meta)}</div>')
         elif t == "columns":
-            cols = "".join(f'<div>{blocks_html(c, solutions, img_map)}</div>' for c in b["cols"])
+            cols = "".join(f'<div>{blocks_html(c, solutions, img_map, meta)}</div>' for c in b["cols"])
             out.append(f'<div class="columns">{cols}</div>')
         elif t == "cards":
-            cards = "".join(f'<div class="card"><h4>{inline(c["title"])}</h4>{blocks_html(c["blocks"], solutions, img_map)}</div>'
+            cards = "".join(f'<div class="card"><h4>{inline(c["title"])}</h4>{blocks_html(c["blocks"], solutions, img_map, meta)}</div>'
                             for c in b["cards"])
             out.append(f'<div class="cards">{cards}</div>')
         elif t == "source":
-            out.append(f'<div class="source">{blocks_html(b["blocks"], solutions, img_map)}</div>')
+            out.append(f'<div class="source">{blocks_html(b["blocks"], solutions, img_map, meta)}</div>')
         # "notes" and "layers" are slide-only and ignored here
     return "".join(out)
 
@@ -134,12 +135,12 @@ def render(src, out_path, solutions=False, private=None):
             shutil.copy2(f, dst)
     body, n_task = [], 0
     for s in sections:
-        inner = blocks_html(s["blocks"], solutions, img_map)
+        inner = blocks_html(s["blocks"], solutions, img_map, meta)
         if not s["title"]:
             body.append(f'<div class="intro">{inner}</div>')
             continue
         cls = " ".join(s["classes"])
-        badge = '<span class="badge optional">Optional</span>' if "optional" in s["classes"] else ""
+        badge = f'<span class="badge optional">{theme.label(meta, "opt")}</span>' if "optional" in s["classes"] else ""
         if s["level"] == 2 and "references" not in s["classes"]:
             n_task += 1
             body.append(f'<section class="task {cls}"><h2><span class="no">{n_task}</span>{inline(s["title"])}{badge}</h2>{inner}</section>')
@@ -148,13 +149,14 @@ def render(src, out_path, solutions=False, private=None):
         else:
             body.append(f'<h3>{inline(s["title"])}{badge}</h3>{inner}')
     guide = meta.get("kind") == "guide"  # one-page guide (e.g. setup): no session, no name field
-    kind = "Guide" if guide else "Worksheet"
-    title = (f'{meta.get("course", "")} – Guide: {meta.get("title", "")}' if guide
-             else f'{meta.get("course", "")} – Worksheet {meta.get("session", "")}: {meta.get("title", "")}')
-    version = '<p class="version">Lecturer version with solutions – do not publish</p>' if solutions else ""
-    slides = f'<a href="session-{str(meta.get("session", "")).zfill(2)}.html">Slides</a> · ' if not solutions and not guide else ""
+    L = lambda k: theme.label(meta, k)  # noqa: E731
+    kind = L("guide") if guide else L("worksheet")
+    title = (f'{meta.get("course", "")} – {kind}: {meta.get("title", "")}' if guide
+             else f'{meta.get("course", "")} – {kind} {meta.get("session", "")}: {meta.get("title", "")}')
+    version = f'<p class="version">{L("lecturer")}</p>' if solutions else ""
+    slides = f'<a href="session-{str(meta.get("session", "")).zfill(2)}.html">{L("slides")}</a> · ' if not solutions and not guide else ""
     page = f"""<!doctype html>
-<html lang="en">
+<html lang="{meta.get("lang", "en")}">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -162,13 +164,13 @@ def render(src, out_path, solutions=False, private=None):
 <link rel="stylesheet" href="{'../assets/' if not solutions else ''}worksheet.css">
 </head>
 <body>
-<nav class="top">{'<a href="index.html">&larr; All sessions</a> · ' + slides if not solutions else ''}<a href="javascript:window.print()">Print / PDF</a></nav>
+<nav class="top">{'<a href="index.html">&larr; ' + L("all") + '</a> · ' + slides if not solutions else ''}<a href="javascript:window.print()">{L("print")}</a></nav>
 <main>
-<header><p class="course">{esc(meta.get("course", ""))}{'' if guide else ' · Session ' + esc(meta.get("session", ""))}</p>
+<header><p class="course">{esc(meta.get("course", ""))}{'' if guide else ' · ' + L("session") + ' ' + esc(meta.get("session", ""))}</p>
 <h1>{kind}: {inline(meta.get("title", ""))}</h1>
 {f'<p class="sub">{inline(meta["subtitle"])}</p>' if meta.get("subtitle") else ''}
 <p class="meta">{esc(meta.get("program", ""))}</p>{version}
-{'' if guide else '<div class="namefield"><span>Name / team:</span><span>Date:</span></div>'}</header>
+{'' if guide else f'<div class="namefield"><span>{L("name")}</span><span>{L("date")}</span></div>'}</header>
 {"".join(body)}
 </main>
 </body>

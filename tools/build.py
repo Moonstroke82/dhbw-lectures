@@ -26,6 +26,28 @@ ROOT = Path(__file__).resolve().parent.parent
 COURSES = ["data-management", "it-management-eam", "data-analytics", "data-engineering-analytics-project", "advanced-programming"]  # metadata in <course>/course.json
 
 
+def course_meta(course):
+    f = ROOT / course / "course.json"
+    return json.loads(f.read_text(encoding="utf-8")) if f.exists() else {}
+
+
+def web_dir(course):
+    """docs/<course> (GitHub Pages) - or build/<course>/web for courses with "publish": false in course.json,
+    which are never written to docs/ and never listed on the website."""
+    if course_meta(course).get("publish", True) is False:
+        return ROOT / "build" / course / "web"
+    return ROOT / "docs" / course
+
+
+def load_private(course):
+    """tools/local.json; keys of the form "key@<course>" (e.g. "lecturer@projektmanagement") override "key"."""
+    local = ROOT / "tools" / "local.json"
+    private = json.loads(local.read_text(encoding="utf-8")) if local.exists() else {}
+    for k in [k for k in private if k.endswith("@" + course)]:
+        private[k.rsplit("@", 1)[0]] = private[k]
+    return {k: v for k, v in private.items() if "@" not in k}
+
+
 def export_png(pptx, out_dir):
     out_dir.mkdir(parents=True, exist_ok=True)
     for old in out_dir.glob("*.png"):
@@ -41,8 +63,7 @@ def build(src, args):
     course = src.parent.parent.name
     # private, gitignored: lecturer name for the PPTX title slide and values for
     # {{private:key|Fallback}} placeholders (e.g. partner company names) - PPTX only
-    local = ROOT / "tools" / "local.json"
-    private = json.loads(local.read_text(encoding="utf-8")) if local.exists() else {}
+    private = load_private(course)
     deck = load_deck(src, private)
     for k, v in private.items():
         if isinstance(v, str):
@@ -51,13 +72,14 @@ def build(src, args):
     pptx = ROOT / "build" / course / f"{name}.pptx"
     render_pptx.render(deck, pptx)
     public = load_deck(src)  # public web version: placeholders get their fallback text
-    render_html.render(public, ROOT / "docs" / course / f"{name}.html", include_notes=args.notes)
+    html = web_dir(course) / f"{name}.html"
+    render_html.render(public, html, include_notes=args.notes)
     ok = True
     for n, sl in enumerate(deck.slides, 1):
         for w in sl.warnings:
             ok = False
             print(f"  WARNING slide {n} '{sl.title}': {w}")
-    print(f"built {course}/{name}: {len(deck.slides)} slides -> {pptx.relative_to(ROOT)}, docs/{course}/{name}.html"
+    print(f"built {course}/{name}: {len(deck.slides)} slides -> {pptx.relative_to(ROOT)}, {html.relative_to(ROOT)}"
           + ("" if ok else "  (see warnings)"))
     if args.preview:
         export_png(pptx, ROOT / "build" / "preview" / course / name)
@@ -66,19 +88,20 @@ def build(src, args):
 
 def build_worksheet(src):
     course = src.parent.parent.name
-    local = ROOT / "tools" / "local.json"
-    private = json.loads(local.read_text(encoding="utf-8")) if local.exists() else {}
+    private = load_private(course)
     name = src.stem.replace("session", "worksheet")
     worksheet.render(src, ROOT / "build" / course / f"{name}-solutions.html", solutions=True, private=private)
-    _, n = worksheet.render(src, ROOT / "docs" / course / f"{name}.html")  # public: no solutions, fallback placeholders
-    print(f"built {course}/{name}: {n} tasks -> docs/{course}/{name}.html, build/{course}/{name}-solutions.html")
+    out = web_dir(course) / f"{name}.html"
+    _, n = worksheet.render(src, out)  # public: no solutions, fallback placeholders
+    print(f"built {course}/{name}: {n} tasks -> {out.relative_to(ROOT)}, build/{course}/{name}-solutions.html")
 
 
 def build_guide(src):
     """<course>/guides/<name>.md -> docs/<course>/<name>.html (public, same renderer as worksheets)."""
     course = src.parent.parent.name
-    _, n = worksheet.render(src, ROOT / "docs" / course / f"{src.stem}.html")
-    print(f"built {course}/{src.stem}: {n} steps -> docs/{course}/{src.stem}.html")
+    out = web_dir(course) / f"{src.stem}.html"
+    _, n = worksheet.render(src, out)
+    print(f"built {course}/{src.stem}: {n} steps -> {out.relative_to(ROOT)}")
 
 
 def write_indexes(built):
@@ -91,6 +114,30 @@ def write_indexes(built):
     if old.exists():
         old.unlink()
     website.write(ROOT, docs, COURSES)
+    for course in sorted({b[0] for b in built} | {p.parent.parent.name for p in ROOT.glob("*/worksheets/*.md")}):
+        if web_dir(course).parent.name == course:  # unpublished course: local web copy with its own index
+            write_local_index(course)
+
+
+def write_local_index(course):
+    """Minimal index page for an unpublished course (build/<course>/web/index.html)."""
+    web, c = web_dir(course), course_meta(course)
+    (web.parent / "assets").mkdir(parents=True, exist_ok=True)
+    (web.parent / "assets" / "slides.css").write_text(render_html.css(), encoding="utf-8")
+    (web.parent / "assets" / "worksheet.css").write_text(worksheet.css(), encoding="utf-8")
+    rows = []
+    for f in sorted(web.glob("session-*.html")):
+        nn = f.stem.split("-")[1]
+        ws = web / f"worksheet-{nn}.html"
+        rows.append(f'<li><a href="{f.name}">{f.stem}</a>' + (f' · <a href="{ws.name}">{ws.stem}</a>' if ws.exists() else "") + "</li>")
+    guides = "".join(f'<li><a href="{g.name}">{g.stem}</a></li>' for g in sorted(web.glob("*.html"))
+                     if not g.stem.startswith(("session-", "worksheet-", "index")))
+    web.mkdir(parents=True, exist_ok=True)
+    (web / "index.html").write_text(
+        f'<!doctype html><html lang="{c.get("lang", "en")}"><head><meta charset="utf-8"><title>{c.get("title", course)}</title>'
+        f'<link rel="stylesheet" href="../assets/worksheet.css"></head><body><main><h1>{c.get("title", course)}</h1>'
+        f'<p>Not published (local build only).</p><ul>{"".join(rows)}</ul><ul>{guides}</ul></main></body></html>',
+        encoding="utf-8")
 
 
 def main():

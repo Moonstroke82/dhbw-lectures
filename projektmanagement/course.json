@@ -1,0 +1,23 @@
+{
+  "title": "Projektmanagement",
+  "short": "Projektmanagement",
+  "program": "Wirtschaftsinformatik (WWI)",
+  "semester": null,
+  "hours": 41.25,
+  "assessment": "Kombinierte Modulprüfung: Klausur und Projektbericht (mit Präsentation)",
+  "first_run": 2027,
+  "lang": "de",
+  "publish": false,
+  "icon": "kanban",
+  "tagline": "Projekte klassisch, agil und hybrid planen, steuern und abschließen – am eigenen Gruppenprojekt.",
+  "chips": ["55 × 45 min", "11 Termine", "Klausur + Projektbericht"],
+  "outcomes": [
+    "Projekte von Linienaufgaben abgrenzen und Projektarten unterscheiden",
+    "Projektauftrag, SMART-Ziele, Stakeholder- und Anforderungsanalyse erstellen",
+    "Projektorganisation, Rollen und Verantwortlichkeiten festlegen",
+    "Ein passendes Vorgehensmodell (klassisch, agil, hybrid) auswählen und begründen",
+    "Projekte strukturieren, schätzen, terminieren und Risiken bewerten",
+    "Projekte steuern, berichten und strukturiert abschließen",
+    "Im Team zusammenarbeiten, kommunizieren und Konflikte lösen"
+  ]
+}

@@ -66,3 +66,20 @@ CELL_PAD = 4
 CALLOUT_BAR = 5
 LAYER_GAP = 4
 SOURCE_GAP = 8
+
+
+# UI labels per slide/worksheet language (front matter "lang: de"; default English)
+LABELS = {
+    "en": {"session": "Session", "optional": "OPTIONAL · SELF-STUDY", "exercise": "EXERCISE",
+           "all": "All sessions", "slides": "Slides", "print": "Print / PDF", "hint": "Hint",
+           "solution": "Solution", "opt": "Optional", "worksheet": "Worksheet", "guide": "Guide",
+           "lecturer": "Lecturer version with solutions – do not publish", "name": "Name / team:", "date": "Date:"},
+    "de": {"session": "Termin", "optional": "OPTIONAL · SELBSTSTUDIUM", "exercise": "ÜBUNG",
+           "all": "Alle Termine", "slides": "Folien", "print": "Drucken / PDF", "hint": "Hinweis",
+           "solution": "Lösung", "opt": "Optional", "worksheet": "Arbeitsblatt", "guide": "Leitfaden",
+           "lecturer": "Dozentenversion mit Lösungen – nicht veröffentlichen", "name": "Name / Team:", "date": "Datum:"},
+}
+
+
+def label(meta, key):
+    return LABELS.get(meta.get("lang", "en"), LABELS["en"])[key]
